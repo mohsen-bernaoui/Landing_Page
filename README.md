@@ -1,2 +1,3 @@
-# Landing_Page
-Landing page for a website with HTML and CSS
+# Landing page
+
+A static landing page written with HTML and CSS, as a layout exercise. Open `index.html` to view it.
