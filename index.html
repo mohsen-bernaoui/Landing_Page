@@ -1,89 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Landing Page</title>
-    <link rel="stylesheet" href="./index.css" />
-  </head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Cortex: ESG forecasts with their scores attached</title>
+  <meta name="description" content="An ESG reporting platform that shows five-year forecasts from 55 models and says which ones to trust.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23124a3a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts/font.css">
+  <link rel="stylesheet" href="index.css">
+  <script src="data.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body>
+<header class="opening">
+  <nav aria-label="Main">
+    <a class="home" href="#top">Deep Cortex</a>
+    <a href="#try">Try the filter</a>
+    <a href="#roles">Roles</a>
+    <a href="https://github.com/mohsen-bernaoui/deep-cortex-esg">Code</a>
+  </nav>
+  <h1 id="top">ESG forecasts with their scores attached</h1>
+  <p class="lead">Five-year forecasts for a company's environmental, social and governance indicators, and a plain mark on the ones not to rely on.</p>
+  <p class="action"><a class="button" href="#try">See which models hold up</a></p>
+  <img class="hero" src="img/owner-forecasts.png" width="1280" height="800" alt="The forecast overview: indicator cards with the last measured value, the forecast and the change between them (interface in French).">
+</header>
 
-  <body>
+<main>
+  <section class="decision">
+    <h2>Which number can go in the report?</h2>
+    <p>A forecast is called <strong>reliable</strong> when its model explains at least 70% of the variation it was tested on (R² ≥ 0.7). A model that does worse than a simple average is marked unusable and its forecast is not shown.</p>
+    <dl class="counts">
+      <div><dt>Models</dt><dd data-count="all">55</dd></div>
+      <div><dt>Reliable</dt><dd data-count="reliable">24</dd></div>
+      <div><dt>Unusable</dt><dd data-count="unusable">14</dd></div>
+    </dl>
+  </section>
 
-    <header class="container">
-        <div class="header">
-            <h3 class="logo">Logo</h3>
-            <nav class="navigation">
-                <a href="">header link one</a>
-                <a href="">header link two</a>
-                <a href=""> header link three</a>
-            </nav>
-        </div>
-    </header>
+  <section class="scope">
+    <h2>Three pillars, scored separately</h2>
+    <p>Each bar is the share of a pillar's models that pass. It is a share, not an average, because R² has no lower limit and one bad model would swamp the rest.</p>
+    <ul id="pillars" class="bars"></ul>
+  </section>
 
-    <main class="container">
+  <section class="try" id="try">
+    <h2>Move the bar yourself</h2>
+    <form aria-label="Filter the models">
+      <label for="threshold">Lowest R² you accept: <output id="threshold-value">0.70</output></label>
+      <input id="threshold" type="range" min="0" max="0.99" step="0.01" value="0.7">
+      <label for="pillar">Pillar</label>
+      <select id="pillar">
+        <option value="">All pillars</option>
+        <option>Environment</option>
+        <option>Social</option>
+        <option>Governance</option>
+      </select>
+    </form>
+    <p class="answer" role="status"><strong id="passing">24</strong> of <span id="considered">55</span> models pass.</p>
+  </section>
 
-        <div class="header_one">
-            <div class="description">
-                <a class="title">This website is awesome!</a>
-                <p class="subtext">This is some subtext that goes goes under the main title,with smaller font and a color with a  lower contrast</p>
-                <button class="button">Sign up</button>
-            </div>
-            <div class="right_img">
-                <img src="" alt="this a placeholder for the image">
-            </div>
-        </div>
+  <section class="evidence">
+    <h2>The models behind that number</h2>
+    <div class="table" tabindex="0" role="region" aria-label="Models that pass the filter">
+      <table>
+        <thead><tr><th scope="col">Indicator</th><th scope="col">Pillar</th><th scope="col">R²</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note">Indicator names are as the training data spells them, partly in French.</p>
+  </section>
 
-        <h1 class="rand_inf">Some Random Information</h1>
+  <section class="exception">
+    <h2>What a bad model looks like</h2>
+    <p id="worst">The worst model in the set scores far below zero. Predicting the average every time would do better, so the app shows no forecast for it.</p>
+    <img src="img/owner-social.png" width="1280" height="800" loading="lazy" alt="The social pillar: indicator cards, where unusable models say they do worse than the average and show no forecast.">
+  </section>
 
-        <div class="header_two">
-            <div class="img_c">
-                <img src="" alt="rounded corner 1" class="img">
-                <p class="img_desc">some description 1</p>
-            </div>
-            <div class="img_c">
-                <img src="" alt="rounded corner 2" class="img">
-                <p class="img_desc">some description 2</p>
-            </div>
-            <div class="img_c">
-                <img src="" alt="rounded corner 3" class="img">
-                <p class="img_desc">some description 3</p>
-            </div>
-            <div class="img_c">
-                <img src="" alt="rounded corner 4" class="img">
-                <p class="img_desc">some description 4</p>
-            </div>
-            
-        </div>
+  <section class="alternative">
+    <h2>And one that holds up</h2>
+    <p>Each model has its own page: its test scores, its history and five forecast years.</p>
+    <img src="img/owner-model.png" width="1280" height="800" loading="lazy" alt="The detail page of the hazardous waste model, with its test scores, history and forecast.">
+  </section>
 
-        <div class="header_three">
-            <div class="quote">
-                <p>"Inspiring quote from someone"</p>
-            </div>
-            <div class="quote_auther">
-                <p>-Quote auther</p>
-            </div>
-        </div>
+  <section class="roles" id="roles">
+    <h2>Four roles, four views</h2>
+    <p>The owner reads forecasts and answers requests. The other three have their own work.</p>
+    <figure>
+      <img src="img/admin-dashboard.png" width="1280" height="800" loading="lazy" alt="Administrator dashboard listing companies and documents waiting for review.">
+      <figcaption>Administrator: verifies companies and documents, reruns the models.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/employee-requests.png" width="1280" height="800" loading="lazy" alt="Employee screen with leave and promotion requests.">
+      <figcaption>Employee: asks for leave or a promotion and follows the answer.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/pending-join.png" width="1280" height="800" loading="lazy" alt="New account screen offering to join or create a company.">
+      <figcaption>New account: joins a company or creates one.</figcaption>
+    </figure>
+  </section>
 
-        <div class="header_four">
-            <div class="background">
-                <div class="bottom_quotes">
-                    <h1 class="call">Call to action</h1>
-                    <p class="bottom_desc">something something something</p>
-                </div>
-                <div class="buttoms">
-                    <button class="sign">Sign in</button>
-                </div>
-            </div>
-        </div>
+  <section class="continue">
+    <h2>Read the code</h2>
+    <p>Built during a software engineering internship in 2025: React, Express, FastAPI, Spring Cloud and MongoDB, started with one Docker Compose command. The companies in the screenshots are made up; the models were trained on World Bank data for Tunisia.</p>
+    <p><a class="button" href="https://github.com/mohsen-bernaoui/deep-cortex-esg">Open the repository</a></p>
+  </section>
+</main>
 
-    </main>
-
-    <footer class="footer">
-        <div class="header_five">
-            <p>Copyright © Mohsen Bernaoui.</p>
-        <p>In conjunction with The Odin Project</p>
-        </div>
-    </footer>
-
-  </body>
+<footer>
+  <p>Made by <a href="https://github.com/mohsen-bernaoui">Mohsen Bernaoui</a>. Set in Instrument Sans (<a href="fonts/OFL.txt">licence</a>).</p>
+</footer>
+</body>
 </html>

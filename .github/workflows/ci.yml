@@ -6,10 +6,11 @@ permissions:
   contents: read
 jobs:
   build:
-    name: Check local links
+    name: Check local links and script
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - run: node --check index.js && node --check data.js
       - run: |
           python3 - <<'EOF'
           import html.parser, pathlib, sys
@@ -26,3 +27,23 @@ jobs:
           page.feed(pathlib.Path('index.html').read_text(encoding='utf-8'))
           sys.exit(f'Missing files: {page.missing}' if page.missing else 0)
           EOF
+
+  pages:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: mkdir site && cp -r index.html index.css index.js data.js img fonts site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
